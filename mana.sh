@@ -9,10 +9,26 @@
 RESET='\x1b[0m'
 RED='\x1b[31m'
 GREEN='\x1b[32m'
+BLUE='\x1b[34m'
+
+# Function Name: help
+# Purpose: Builds help page that prints all the available commands and what they do
+# mana (-h|--help)
+help() {
+  echo
+  echo -e "${BLUE}MANA HELP PAGE${RESET}"
+  echo "mana (-s|--single) <file name> <new_directory>"
+  echo "mana (-ps|--preview-single) <file name> <new_directory>"
+  echo "mana (-m|--mult) <directory> <file type/extension> <new_directory>"
+  echo "mana (-pm|--preview-mult) <directory> <file type/extension> <new_directory>"
+  echo "mana (-ma|--move-all) <directory> <new_directory>"
+  echo "mana (-pa|--preview-all) <directory> <new_directory>"
+  echo "mana (-ls|--love2d-setup)"
+}
 
 # Function Name: single_file
 # Purpose: Whenever -s or --single flag is called run management for specfic file
-# mana <file name> <new_directory>
+# mana (-s|--single) <file name> <new_directory>
 single_file() {
   FILE=$1
   TO_DIR=$2
@@ -145,6 +161,7 @@ preview_all() {
 
 # Function Name: love2d_setup
 # Purpose: For game development using the love2d framework (lua) create the base files
+# mana (-ls|--love2d-setup)
 love2d_setup() {
   # main.lua, conf.lua, ...
   /usr/local/lib/mana/love2d/love2d_main.sh
@@ -158,6 +175,9 @@ main() {
   PREVIEW=false
 
   case "$FLAG" in
+  "-h" | "--help")
+    help
+    ;;
   "-ls" | "--love2d-setup")
     love2d_setup
     ;;
