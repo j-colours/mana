@@ -20,6 +20,9 @@ else
 
   chmod -R +x "/usr/local/lib/mana/love2d/"
 
+  python3 -m venv --copies "/usr/local/lib/mana/tui/mana"
+  "/usr/local/lib/mana/tui/mana/bin/pip" install -r "/usr/local/lib/mana/tui/requirements.txt" >/dev/null
+
   ln -sf /usr/local/lib/mana/mana.sh /usr/local/bin/mana
 fi
 

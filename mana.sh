@@ -24,6 +24,7 @@ help() {
   echo "mana (-ma|--move-all) <directory> <new_directory>"
   echo "mana (-pa|--preview-all) <directory> <new_directory>"
   echo "mana (-ls|--love2d-setup)"
+  echo "mana (--tui)"
 }
 
 # Function Name: single_file
@@ -168,6 +169,10 @@ love2d_setup() {
   /usr/local/lib/mana/love2d/love2d_conf.sh
 }
 
+# Function Name: tui
+# Purpose: Runs the python script running the tui using textual
+# mana (--tui)
+
 # Function Name: main
 # Purpose: runs manager
 main() {
@@ -180,6 +185,9 @@ main() {
     ;;
   "-ls" | "--love2d-setup")
     love2d_setup
+    ;;
+  "--tui")
+    /usr/local/lib/mana/tui/mana/bin/python3 /usr/local/lib/mana/tui/mana.py
     ;;
   "-m" | "--mult")
     mult_files "$2" "$3" "$4" "$PREVIEW"
