@@ -5,22 +5,23 @@
 
 from textual.app import App, ComposeResult
 from textual.widgets import Header, Footer, Button, Label
+from textual.containers import Horizontal, Vertical
 
 
-class Mana(App):
-    CSS = """
-    Screen { align: center middle; }
-    Label  { margin: 1 0; }
-    """
+class ManaApp(App):
+    CSS_PATH = "mana.tcss"
 
     def compose(self) -> ComposeResult:
         yield Header()
-        yield Label("Hello from Textual!", id="msg")
-        yield Button("Click me", id="btn")
+        with Horizontal():
+            with Vertical(id="left_sidebar"):
+                yield Label("Left Sidebar")
+            with Vertical(id="main"):
+                yield Label("Main Area")
+            with Vertical(id="right_sidebar"):
+                yield Label("Right Sidebar")
         yield Footer()
 
-    def on_button_pressed(self, event: Button.Pressed) -> None:
-        self.query_one("#msg", Label).update("Button was pressed!")
 
-
-Mana().run()
+if __name__ == "__main__":
+    ManaApp().run()

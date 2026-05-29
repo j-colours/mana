@@ -1,0 +1,22 @@
+Header {
+    dock: top;
+}
+
+#left_sidebar {
+  width: 25%;
+  dock: left;
+  border-right: solid $primary;
+}
+
+#right_sidebar {
+  width: 25%;
+  dock: right;
+  border-left: solid $secondary;
+}
+
+#main {
+  width: 1fr;
+  height: 1fr;
+  align: center middle;
+}
+

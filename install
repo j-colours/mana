@@ -26,4 +26,6 @@ else
   ln -sf /usr/local/lib/mana/mana.sh /usr/local/bin/mana
 fi
 
+clear
+
 exit 0 # success status

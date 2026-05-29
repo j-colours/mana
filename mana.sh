@@ -186,7 +186,7 @@ main() {
   "-ls" | "--love2d-setup")
     love2d_setup
     ;;
-  "--tui")
+  "-tui" | "--tui")
     /usr/local/lib/mana/tui/mana/bin/python3 /usr/local/lib/mana/tui/mana.py
     ;;
   "-m" | "--mult")
