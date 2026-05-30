@@ -5,12 +5,14 @@ Header {
 #left_sidebar {
   width: 25%;
   dock: left;
+  align: center middle; 
   border-right: solid $primary;
 }
 
 #right_sidebar {
   width: 25%;
   dock: right;
+  align: center middle;
   border-left: solid $secondary;
 }
 
