@@ -1,7 +1,8 @@
-*.txt 
 !requirements.txt
 *.jpg 
 *.jpeg 
 *.png
 *.pdf 
 *.log
+*.txt 
+.DS_Store

@@ -9,6 +9,7 @@ from textual.color import Color
 from textual.widgets import Header, Footer, Label, RichLog, Input, Button, DirectoryTree
 from textual.containers import Horizontal, Vertical
 import subprocess
+import pathlib
 
 
 class ManaApp(App):
@@ -52,7 +53,7 @@ class ManaApp(App):
             ["mana", "-s", file, dest], capture_output=True, text=True
         )
 
-        self.notify(f"Moved {file} to {dest}")
+        self.notify(f"{result}")
 
     def build_filesystem(self) -> None:
         pass
